@@ -1,0 +1,12 @@
+.wp-newsletter-feed {
+	overflow-wrap: anywhere;
+}
+
+.wp-newsletter-feed img {
+	max-width: 100%;
+	height: auto;
+}
+
+.wp-newsletter-feed__archive {
+	margin-block-start: 2rem;
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "plugin",
+  "slug": "wp-newsletter-feed",
+  "package_paths": ["wp-newsletter-feed.php", "includes/", "assets/", "readme.txt"]
+}

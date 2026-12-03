@@ -1,0 +1,18 @@
+=== WP Newsletter Feed ===
+Requires at least: 6.4
+Requires PHP: 7.4
+Tested up to: 7.1.5
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Display the latest newsletter and an archive from a JSON feed.
+
+== Description ==
+
+For setup and instructions, visit https://wordpress.tools.tadl.org/plugins/wp-newsletter-feed.
+
+== Changelog ==
+
+= 0.1.0 =
+* Add a feed URL setting and the [wp_newsletter_feed] shortcode for the latest newsletter and its archive.
