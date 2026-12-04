@@ -38,12 +38,13 @@ function cached_issues( string $url ): array {
 }
 
 function fetch_issues( string $url ): ?array {
-	$response = wp_safe_remote_get(
+	$max_bytes = 2 * MB_IN_BYTES;
+	$response  = wp_safe_remote_get(
 		$url,
 		array(
 			'timeout'             => 5,
 			'redirection'         => 3,
-			'limit_response_size' => 2 * MB_IN_BYTES,
+			'limit_response_size' => $max_bytes + 1,
 			'headers'             => array( 'Accept' => 'application/json' ),
 		)
 	);
@@ -51,7 +52,11 @@ function fetch_issues( string $url ): ?array {
 		return null;
 	}
 
-	$entries = json_decode( wp_remote_retrieve_body( $response ) );
+	$body = wp_remote_retrieve_body( $response );
+	if ( strlen( $body ) > $max_bytes ) {
+		return null;
+	}
+	$entries = json_decode( $body );
 	if ( ! is_array( $entries ) ) {
 		return null;
 	}
