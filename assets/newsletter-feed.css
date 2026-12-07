@@ -10,3 +10,20 @@
 .wp-newsletter-feed__archive {
 	margin-block-start: 2rem;
 }
+
+.wp-newsletter-feed a[href] {
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+.wp-newsletter-feed a[href]:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.wp-newsletter-feed :is(.wp-newsletter-feed__original, .wp-newsletter-feed__archive a) {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 24px;
+	max-inline-size: 100%;
+}

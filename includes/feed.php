@@ -82,6 +82,7 @@ function fetch_issues( string $url ): ?array {
 			'html'      => is_string( $entry->html ?? null ) ? $entry->html : '',
 			'summary'   => is_string( $entry->summary ?? null ) ? $entry->summary : '',
 			'image'     => web_url( $entry->image ?? null ),
+			'image_alt' => is_string( $entry->image_alt ?? null ) ? sanitize_text_field( $entry->image_alt ) : '',
 		);
 	}
 
@@ -98,11 +99,25 @@ function fetch_issues( string $url ): ?array {
 	return $issues;
 }
 
-function newsletter_body( string $html ): string {
-	$tags = array_fill_keys( array( 'p', 'br', 'strong', 'em', 'b', 'i', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'blockquote' ), array() );
-	$tags['a'] = array( 'href' => true, 'title' => true );
-	$tags['img'] = array( 'src' => true, 'alt' => true, 'title' => true );
-	return trim( force_balance_tags( wp_kses( $html, $tags, array( 'http', 'https', 'mailto', 'tel' ) ) ) );
+function newsletter_body( string $html, string $image, string $image_alt ): string {
+	$language = array( 'lang' => true, 'dir' => true );
+	$tags = array_fill_keys( array( 'p', 'br', 'strong', 'em', 'b', 'i', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'blockquote', 'span' ), $language );
+	$tags['a'] = array( 'href' => true, 'title' => true ) + $language;
+	$tags['img'] = array( 'src' => true, 'alt' => true, 'title' => true ) + $language;
+	$body = trim( force_balance_tags( wp_kses( $html, $tags, array( 'http', 'https', 'mailto', 'tel' ) ) ) );
+	// Mail templates sometimes leave empty anchors that become unnamed tab stops.
+	$body = trim( preg_replace( '~<a\b(?:[^>"\x27]++|"[^"]*"|\x27[^\x27]*\x27)*>\s*</a>~i', '', $body ) ?? $body );
+	if ( '' === $image || '' === $image_alt ) {
+		return $body;
+	}
+
+	$images = new \WP_HTML_Tag_Processor( $body );
+	while ( $images->next_tag( 'IMG' ) ) {
+		if ( web_url( $images->get_attribute( 'src' ) ) === $image && '' === trim( (string) $images->get_attribute( 'alt' ) ) ) {
+			$images->set_attribute( 'alt', $image_alt );
+		}
+	}
+	return $images->get_updated_html();
 }
 
 function body_has_image( string $body, string $image ): bool {

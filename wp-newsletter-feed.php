@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Newsletter Feed
  * Description:       Display the latest newsletter and an archive from a JSON feed.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Traverse Area District Library
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 ( require __DIR__ . '/includes/tadl-plugin-updates.php' )( __FILE__ );
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const SETTINGS_PAGE = 'wp-newsletter-feed';
 const FEED_URL_OPTION = 'wp_newsletter_feed_url';
 const SHORTCODE = 'wp_newsletter_feed';
@@ -73,6 +73,7 @@ function render_settings_page(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
+	$invalid = in_array( 'invalid_feed_url', array_column( get_settings_errors( FEED_URL_OPTION ), 'code' ), true );
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Newsletter Feed', 'wp-newsletter-feed' ); ?></h1>
@@ -81,7 +82,10 @@ function render_settings_page(): void {
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="wp_newsletter_feed_url"><?php esc_html_e( 'Feed URL', 'wp-newsletter-feed' ); ?></label></th>
-					<td><input type="url" class="regular-text" id="wp_newsletter_feed_url" name="<?php echo esc_attr( FEED_URL_OPTION ); ?>" value="<?php echo esc_attr( get_option( FEED_URL_OPTION, '' ) ); ?>"></td>
+					<td>
+						<input type="url" class="regular-text" id="wp_newsletter_feed_url" name="<?php echo esc_attr( FEED_URL_OPTION ); ?>" value="<?php echo esc_attr( get_option( FEED_URL_OPTION, '' ) ); ?>" aria-describedby="wp-newsletter-feed-url-help<?php echo $invalid ? ' setting-error-invalid_feed_url' : ''; ?>" <?php echo $invalid ? 'aria-invalid="true"' : ''; ?>>
+						<p id="wp-newsletter-feed-url-help" class="description"><?php esc_html_e( 'Enter a public HTTP or HTTPS URL for the newsletter JSON feed.', 'wp-newsletter-feed' ); ?></p>
+					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="wp-newsletter-feed-shortcode"><?php esc_html_e( 'Shortcode', 'wp-newsletter-feed' ); ?></label></th>
@@ -101,7 +105,7 @@ function register_shortcode(): void {
 	add_shortcode( SHORTCODE, __NAMESPACE__ . '\\render_shortcode' );
 }
 
-function render_shortcode(): string {
+function render_shortcode( $attributes = array() ): string {
 	$feed_url = get_option( FEED_URL_OPTION, '' );
 	if ( ! is_string( $feed_url ) || '' === $feed_url ) {
 		return '';
@@ -112,19 +116,24 @@ function render_shortcode(): string {
 		return '<p>' . esc_html__( 'Newsletters are currently unavailable.', 'wp-newsletter-feed' ) . '</p>';
 	}
 
+	$attributes = shortcode_atts( array( 'heading_level' => '2' ), $attributes, SHORTCODE );
+	$level = filter_var( $attributes['heading_level'], FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 2, 'max_range' => 6 ) ) );
+	$heading = 'h' . ( $level ?: 2 );
+	$id = wp_unique_id( 'wp-newsletter-feed-' );
 	$latest = array_shift( $issues );
-	$body = newsletter_body( $latest['html'] );
 	$image = $latest['image'];
+	$image_alt = $latest['image_alt'] ?? '';
+	$body = newsletter_body( $latest['html'], $image, $image_alt );
 	wp_enqueue_style( SETTINGS_PAGE, plugins_url( 'assets/newsletter-feed.css', __FILE__ ), array(), VERSION );
 
 	ob_start();
 	?>
 	<div class="wp-newsletter-feed">
-		<article class="wp-newsletter-feed__latest">
-			<h2><?php echo esc_html( $latest['title'] ); ?></h2>
-			<p><a href="<?php echo esc_url( $latest['url'] ); ?>"><?php esc_html_e( 'Open original newsletter', 'wp-newsletter-feed' ); ?></a></p>
+		<article class="wp-newsletter-feed__latest" aria-labelledby="<?php echo esc_attr( $id . '-latest' ); ?>">
+			<<?php echo $heading; ?> id="<?php echo esc_attr( $id . '-latest' ); ?>"><?php echo esc_html( $latest['title'] ); ?></<?php echo $heading; ?>>
+			<p><a id="<?php echo esc_attr( $id . '-original' ); ?>" class="wp-newsletter-feed__original" href="<?php echo esc_url( $latest['url'] ); ?>" aria-labelledby="<?php echo esc_attr( $id . '-original ' . $id . '-latest' ); ?>"><?php esc_html_e( 'Open original newsletter', 'wp-newsletter-feed' ); ?></a></p>
 			<?php if ( $image && ! body_has_image( $body, $image ) ) : ?>
-				<p><img src="<?php echo esc_url( $image ); ?>" alt="" decoding="async"></p>
+				<p><img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" decoding="async"></p>
 			<?php endif; ?>
 			<div class="wp-newsletter-feed__body">
 				<?php if ( '' !== $body ) : ?>
@@ -135,9 +144,9 @@ function render_shortcode(): string {
 			</div>
 		</article>
 		<?php if ( $issues ) : ?>
-			<section class="wp-newsletter-feed__archive">
-				<h2><?php esc_html_e( 'Previous newsletters', 'wp-newsletter-feed' ); ?></h2>
-				<ul>
+			<section class="wp-newsletter-feed__archive" aria-labelledby="<?php echo esc_attr( $id . '-archive' ); ?>">
+				<<?php echo $heading; ?> id="<?php echo esc_attr( $id . '-archive' ); ?>"><?php esc_html_e( 'Previous newsletters', 'wp-newsletter-feed' ); ?></<?php echo $heading; ?>>
+				<ul role="list">
 					<?php foreach ( $issues as $issue ) : ?>
 						<li><a href="<?php echo esc_url( $issue['url'] ); ?>"><?php echo esc_html( $issue['title'] ); ?></a></li>
 					<?php endforeach; ?>
