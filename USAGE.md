@@ -4,6 +4,8 @@ Display the latest issue and links to previous issues from a newsletter JSON fee
 
 ## Install
 
+Install and activate [WP Site Versions](https://wordpress.tools.tadl.org/plugins/wp-site-versions) before activating WP Newsletter Feed. This release requires WordPress 6.5 or later.
+
 Download the published ZIP from this catalog page. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, select the ZIP, and choose **Install Now**. Select **Activate Plugin**.
 
 ## Add the newsletter to a page
@@ -19,5 +21,7 @@ The issue and archive headings default to level 2. If the shortcode is inside a 
 When preparing a newsletter, supply alternative text for informative images and put event details and other essential text in the issue body. Describe any image-only links by their destination. Use headings in order and descriptive link text so readers can navigate the issue by headings and links.
 
 ## Updates
+
+Install and activate WP Site Versions before updating an existing installation to WP Newsletter Feed 0.1.3 or later.
 
 Open **Dashboard → Updates** and choose **Check again**. Select WP Newsletter Feed when a newer release appears and choose **Update Plugins**. To receive automatic updates, use **Enable auto-updates** beside WP Newsletter Feed under **Plugins → Installed Plugins**.

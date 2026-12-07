@@ -2,9 +2,10 @@
 /**
  * Plugin Name:       WP Newsletter Feed
  * Description:       Display the latest newsletter and an archive from a JSON feed.
- * Version:           0.1.2
- * Requires at least: 6.4
+ * Version:           0.1.3
+ * Requires at least: 6.5
  * Requires PHP:      7.4
+ * Requires Plugins:  wp-site-versions
  * Author:            Traverse Area District Library
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 ( require __DIR__ . '/includes/tadl-plugin-updates.php' )( __FILE__ );
 
-const VERSION = '0.1.2';
+const VERSION = '0.1.3';
 const SETTINGS_PAGE = 'wp-newsletter-feed';
 const FEED_URL_OPTION = 'wp_newsletter_feed_url';
 const SHORTCODE = 'wp_newsletter_feed';
