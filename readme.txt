@@ -2,7 +2,7 @@
 Requires at least: 6.5
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 0.1.5
+Stable tag: 0.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,9 @@ Display the latest newsletter and an archive from a JSON feed.
 For setup and instructions, visit https://wordpress.tools.tadl.org/plugins/tadl-newsletter-feed.
 
 == Changelog ==
+
+= 0.1.6 =
+* Use a TADL URL for newsletter settings and redirect existing settings bookmarks.
 
 = 0.1.5 =
 * Rename the plugin to TADL Newsletter Feed and adopt the `tadl-newsletter-feed` package slug.

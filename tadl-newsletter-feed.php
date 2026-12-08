@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TADL Newsletter Feed
  * Description:       Display the latest newsletter and an archive from a JSON feed.
- * Version:           0.1.5
+ * Version:           0.1.6
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  tadl-site-versions
@@ -19,14 +19,16 @@ defined( 'ABSPATH' ) || exit;
 
 ( require __DIR__ . '/includes/tadl-plugin-updates.php' )( __FILE__ );
 
-const VERSION = '0.1.5';
-const SETTINGS_PAGE = 'wp-newsletter-feed';
+const VERSION = '0.1.6';
+const SETTINGS_PAGE = 'tadl-newsletter-feed';
+const SETTINGS_GROUP = 'wp-newsletter-feed';
 const FEED_URL_OPTION = 'wp_newsletter_feed_url';
 const SHORTCODE = 'wp_newsletter_feed';
 
 require_once __DIR__ . '/includes/feed.php';
 
 add_action( 'admin_menu', __NAMESPACE__ . '\\add_settings_page' );
+add_action( 'admin_menu', __NAMESPACE__ . '\\redirect_legacy_settings' );
 add_action( 'admin_init', __NAMESPACE__ . '\\register_settings' );
 add_action( 'init', __NAMESPACE__ . '\\register_shortcode' );
 
@@ -42,7 +44,7 @@ function add_settings_page(): void {
 
 function register_settings(): void {
 	register_setting(
-		SETTINGS_PAGE,
+		SETTINGS_GROUP,
 		FEED_URL_OPTION,
 		array(
 			'type'              => 'string',
@@ -50,6 +52,20 @@ function register_settings(): void {
 			'sanitize_callback' => __NAMESPACE__ . '\\sanitize_feed_url',
 		)
 	);
+}
+
+function redirect_legacy_settings(): void {
+	global $pagenow;
+	if ( 'options-general.php' !== $pagenow || 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || 'wp-newsletter-feed' !== ( $_GET['page'] ?? '' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$args = array( 'page' => SETTINGS_PAGE );
+	if ( 'true' === ( $_GET['settings-updated'] ?? '' ) ) {
+		$args['settings-updated'] = 'true';
+	}
+	if ( wp_safe_redirect( add_query_arg( $args, admin_url( 'options-general.php' ) ) ) ) {
+		exit;
+	}
 }
 
 function sanitize_feed_url( $value ): string {
@@ -79,7 +95,7 @@ function render_settings_page(): void {
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Newsletter Feed', 'wp-newsletter-feed' ); ?></h1>
 		<form action="options.php" method="post">
-			<?php settings_fields( SETTINGS_PAGE ); ?>
+			<?php settings_fields( SETTINGS_GROUP ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="wp_newsletter_feed_url"><?php esc_html_e( 'Feed URL', 'wp-newsletter-feed' ); ?></label></th>
@@ -125,7 +141,7 @@ function render_shortcode( $attributes = array() ): string {
 	$image = $latest['image'];
 	$image_alt = $latest['image_alt'] ?? '';
 	$body = newsletter_body( $latest['html'], $image, $image_alt );
-	wp_enqueue_style( SETTINGS_PAGE, plugins_url( 'assets/newsletter-feed.css', __FILE__ ), array(), VERSION );
+	wp_enqueue_style( 'wp-newsletter-feed', plugins_url( 'assets/newsletter-feed.css', __FILE__ ), array(), VERSION );
 
 	ob_start();
 	?>
