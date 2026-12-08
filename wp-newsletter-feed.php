@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Newsletter Feed
  * Description:       Display the latest newsletter and an archive from a JSON feed.
- * Version:           0.1.3
+ * Version:           0.1.4
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  wp-site-versions
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 ( require __DIR__ . '/includes/tadl-plugin-updates.php' )( __FILE__ );
 
-const VERSION = '0.1.3';
+const VERSION = '0.1.4';
 const SETTINGS_PAGE = 'wp-newsletter-feed';
 const FEED_URL_OPTION = 'wp_newsletter_feed_url';
 const SHORTCODE = 'wp_newsletter_feed';
