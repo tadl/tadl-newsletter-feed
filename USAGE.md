@@ -6,7 +6,7 @@ Display the latest issue and links to previous issues from a newsletter JSON fee
 
 Install and activate [TADL Site Versions](https://wordpress.tools.tadl.org/plugins/tadl-site-versions) before activating TADL Newsletter Feed. This release requires WordPress 6.5 or later.
 
-Download the published ZIP from this catalog page. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, select the ZIP, and choose **Install Now**. Select **Activate Plugin**.
+Download the ZIP from the [TADL Newsletter Feed catalog page](https://wordpress.tools.tadl.org/plugins/tadl-newsletter-feed). In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, select the ZIP, and choose **Install Now**. Select **Activate Plugin**.
 
 ## Add the newsletter to a page
 
