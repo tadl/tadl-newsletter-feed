@@ -1,6 +1,6 @@
-# WP Newsletter Feed
+# TADL Newsletter Feed
 
-WP Newsletter Feed adds one **Settings → Newsletter Feed** screen and a `[wp_newsletter_feed]` shortcode. It displays the latest issue with an archive of older issues from a public newsletter JSON feed.
+TADL Newsletter Feed adds one **Settings → Newsletter Feed** screen and a `[wp_newsletter_feed]` shortcode. It displays the latest issue with an archive of older issues from a public newsletter JSON feed.
 
 ## Feed format
 

@@ -1,10 +1,10 @@
-# WP Newsletter Feed user guide
+# TADL Newsletter Feed user guide
 
 Display the latest issue and links to previous issues from a newsletter JSON feed.
 
 ## Install
 
-Install and activate [WP Site Versions](https://wordpress.tools.tadl.org/plugins/wp-site-versions) before activating WP Newsletter Feed. This release requires WordPress 6.5 or later.
+Install and activate [TADL Site Versions](https://wordpress.tools.tadl.org/plugins/tadl-site-versions) before activating TADL Newsletter Feed. This release requires WordPress 6.5 or later.
 
 Download the published ZIP from this catalog page. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, select the ZIP, and choose **Install Now**. Select **Activate Plugin**.
 
@@ -22,6 +22,6 @@ When preparing a newsletter, supply alternative text for informative images and 
 
 ## Updates
 
-Install and activate WP Site Versions before updating an existing installation to WP Newsletter Feed 0.1.3 or later.
+If the site still runs **WP Newsletter Feed**, have its WordPress administrator back up the site and switch from `wp-newsletter-feed` to `tadl-newsletter-feed` together with TADL Site Versions. The new ZIP appears as a separate plugin. Deactivate the old copy and move its directory out of `wp-content/plugins` before activating the new copy.
 
-Open **Dashboard → Updates** and choose **Check again**. Select WP Newsletter Feed when a newer release appears and choose **Update Plugins**. To receive automatic updates, use **Enable auto-updates** beside WP Newsletter Feed under **Plugins → Installed Plugins**.
+Open **Dashboard → Updates** and choose **Check again**. Select TADL Newsletter Feed when a newer release appears and choose **Update Plugins**. To receive automatic updates, use **Enable auto-updates** beside TADL Newsletter Feed under **Plugins → Installed Plugins**.

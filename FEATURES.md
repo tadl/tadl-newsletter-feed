@@ -1,4 +1,4 @@
-# WP Newsletter Feed features
+# TADL Newsletter Feed features
 
 - Set the feed URL in WordPress and copy a reusable shortcode.
 - Show the latest issue’s formatted content and image with a link to the original newsletter.

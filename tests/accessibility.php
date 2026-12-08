@@ -1,5 +1,5 @@
 <?php
-/** Run against a disposable WordPress installation with WP Newsletter Feed active. */
+/** Run against a disposable WordPress installation with TADL Newsletter Feed active. */
 
 if ( 'cli' !== PHP_SAPI || empty( $argv[1] ) || ! is_file( $argv[1] ) ) {
 	fwrite( STDERR, "Usage: php tests/accessibility.php /path/to/wordpress/wp-load.php\n" );
@@ -9,7 +9,7 @@ if ( 'cli' !== PHP_SAPI || empty( $argv[1] ) || ! is_file( $argv[1] ) ) {
 require $argv[1];
 
 if ( ! shortcode_exists( 'wp_newsletter_feed' ) ) {
-	throw new RuntimeException( 'Activate WP Newsletter Feed before running this check.' );
+	throw new RuntimeException( 'Activate TADL Newsletter Feed before running this check.' );
 }
 
 function check( bool $condition, string $message ): void {
