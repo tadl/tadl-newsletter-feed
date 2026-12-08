@@ -1,7 +1,13 @@
-# TADL Newsletter Feed features
+Keep your library’s newsletter page current as new issues arrive in a public JSON feed.
 
-- Set the feed URL in WordPress and copy a reusable shortcode.
-- Show the latest issue’s formatted content and image with a link to the original newsletter.
-- List previous issues from the same feed in date order.
-- Refresh cached feed content as visitors load the page. Continue showing a recently fetched feed if the source is temporarily unavailable.
-- Install releases from Traverse Area District Library through WordPress’s update screen.
+## Give the latest issue a home
+
+Show the newest issue’s title, formatted content, and supplied image on a WordPress page. Readers can open the original issue from there. The embed can fit the page’s heading structure and use alternative text supplied by the feed.
+
+## Make past issues easy to find
+
+List earlier issues from the same feed, newest first, so readers can find a notice or event from a previous newsletter.
+
+## Keep the page useful during feed outages
+
+The plugin refreshes the cached feed as visitors load the page. If the source becomes unavailable, it can display the last successful response for up to a week.
