@@ -2,7 +2,7 @@
 Requires at least: 6.5
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,10 @@ Display the latest newsletter and an archive from a JSON feed.
 For setup and instructions, visit https://wordpress.tools.tadl.org/plugins/tadl-newsletter-feed.
 
 == Changelog ==
+
+= 0.1.7 =
+* Serve the latest saved newsletter during a background refresh and prevent duplicate downloads.
+* Store large issues in smaller cache entries, retain links for up to 500 earlier issues, and sort timestamps with fractional seconds.
 
 = 0.1.6 =
 * Use a TADL URL for newsletter settings and redirect existing settings bookmarks.

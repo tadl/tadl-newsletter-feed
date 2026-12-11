@@ -14,7 +14,7 @@ Download the ZIP from the [TADL Newsletter Feed catalog page](https://wordpress.
 2. Paste the public JSON feed URL for your newsletter and select **Save Changes**.
 3. Copy `[wp_newsletter_feed]` from the settings screen. Paste it into a **Shortcode** block where the newsletter should appear and save the page.
 
-The page shows the latest issue’s title, newsletter content, image when supplied, and a link to the original issue. **Previous newsletters** lists the older issues supplied by the feed, newest first. The shortcode updates as issues arrive in the feed.
+The page shows the latest issue’s title, newsletter content, image when supplied, and a link to the original issue. **Previous newsletters** lists up to 500 older issues supplied by the feed, newest first. After 15 minutes, the next page render schedules a WordPress cron refresh while readers keep seeing the saved issue. Keep WordPress cron running. The first visit after removing the cache fetches the feed directly. During an outage the plugin retries after five minutes and can display a saved issue for up to one week.
 
 The issue and archive headings default to level 2. If the shortcode is inside a section that already has a level 2 heading, use `[wp_newsletter_feed heading_level="3"]` so the headings fit the page outline.
 

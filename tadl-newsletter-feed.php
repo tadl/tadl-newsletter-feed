@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TADL Newsletter Feed
  * Description:       Display the latest newsletter and an archive from a JSON feed.
- * Version:           0.1.6
+ * Version:           0.1.7
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  tadl-site-versions
@@ -19,13 +19,17 @@ defined( 'ABSPATH' ) || exit;
 
 ( require __DIR__ . '/includes/tadl-plugin-updates.php' )( __FILE__ );
 
-const VERSION = '0.1.6';
+const VERSION = '0.1.7';
 const SETTINGS_PAGE = 'tadl-newsletter-feed';
 const SETTINGS_GROUP = 'wp-newsletter-feed';
 const FEED_URL_OPTION = 'wp_newsletter_feed_url';
 const SHORTCODE = 'wp_newsletter_feed';
 
 require_once __DIR__ . '/includes/feed.php';
+require_once __DIR__ . '/includes/cache.php';
+register_deactivation_hook( __FILE__, static function (): void {
+	wp_unschedule_hook( REFRESH_ACTION );
+} );
 
 add_action( 'admin_menu', __NAMESPACE__ . '\\add_settings_page' );
 add_action( 'admin_menu', __NAMESPACE__ . '\\redirect_legacy_settings' );

@@ -17,24 +17,14 @@ function web_url( $value ): string {
 	return esc_url_raw( $value, array( 'http', 'https' ) );
 }
 
-function cached_issues( string $url ): array {
-	$key = 'wp_newsletter_feed_' . hash( 'sha256', $url );
-	$cached = get_transient( $key );
-	if ( is_array( $cached ) ) {
-		return $cached;
+function published_date( $value ): ?\DateTimeImmutable {
+	if ( ! is_string( $value ) || false !== strpos( $value, "\0" ) ) {
+		return null;
 	}
-
-	$issues = fetch_issues( $url );
-	if ( null === $issues ) {
-		$last_good = get_transient( $key . '_last_good' );
-		$issues = is_array( $last_good ) ? $last_good : array();
-		set_transient( $key, $issues, 5 * MINUTE_IN_SECONDS );
-		return $issues;
-	}
-
-	set_transient( $key . '_last_good', $issues, WEEK_IN_SECONDS );
-	set_transient( $key, $issues, 15 * MINUTE_IN_SECONDS );
-	return $issues;
+	$format = false !== strpos( $value, '.' ) ? 'Y-m-d\\TH:i:s.uP' : DATE_ATOM;
+	$date = \DateTimeImmutable::createFromFormat( $format, $value );
+	$errors = \DateTimeImmutable::getLastErrors();
+	return $date && empty( $errors['warning_count'] ) ? $date : null;
 }
 
 function fetch_issues( string $url ): ?array {
@@ -72,17 +62,11 @@ function fetch_issues( string $url ): ?array {
 			continue;
 		}
 
-		$published = $entry->published_at ?? null;
-		$date = is_string( $published ) && false === strpos( $published, "\0" ) ? \DateTimeImmutable::createFromFormat( DATE_ATOM, $published ) : false;
 		$issues[] = array(
 			'title'     => $title,
 			'url'       => $issue_url,
-			'published' => $date ? $date->getTimestamp() : PHP_INT_MIN,
+			'published' => published_date( $entry->published_at ?? null ),
 			'position'  => $position,
-			'html'      => is_string( $entry->html ?? null ) ? $entry->html : '',
-			'summary'   => is_string( $entry->summary ?? null ) ? $entry->summary : '',
-			'image'     => web_url( $entry->image ?? null ),
-			'image_alt' => is_string( $entry->image_alt ?? null ) ? sanitize_text_field( $entry->image_alt ) : '',
 		);
 	}
 
@@ -95,6 +79,20 @@ function fetch_issues( string $url ): ?array {
 		static function ( array $first, array $second ): int {
 			return ( $second['published'] <=> $first['published'] ) ?: ( $first['position'] <=> $second['position'] );
 		}
+	);
+	if ( ! $issues ) {
+		return array();
+	}
+	$entry = $entries[ $issues[0]['position'] ];
+	$issues = array_slice( $issues, 0, 501 );
+	foreach ( $issues as $i => $issue ) {
+		unset( $issues[ $i ]['published'], $issues[ $i ]['position'] );
+	}
+	$issues[0] += array(
+		'html'      => is_string( $entry->html ?? null ) ? $entry->html : '',
+		'summary'   => is_string( $entry->summary ?? null ) ? $entry->summary : '',
+		'image'     => web_url( $entry->image ?? null ),
+		'image_alt' => is_string( $entry->image_alt ?? null ) ? sanitize_text_field( $entry->image_alt ) : '',
 	);
 	return $issues;
 }
