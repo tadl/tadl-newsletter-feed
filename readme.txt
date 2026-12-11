@@ -17,6 +17,7 @@ For setup and instructions, visit https://wordpress.tools.tadl.org/plugins/tadl-
 = 0.1.7 =
 * Serve the latest saved newsletter during a background refresh and prevent duplicate downloads.
 * Store large issues in smaller cache entries, retain links for up to 500 earlier issues, and sort timestamps with fractional seconds.
+* Share catalog update checks and verify downloaded ZIPs against the published SHA-256 checksum.
 
 = 0.1.6 =
 * Use a TADL URL for newsletter settings and redirect existing settings bookmarks.
